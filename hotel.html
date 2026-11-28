@@ -1,0 +1,765 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRISHUL | Hotel Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #10100e;
+  color: #f5f0e6;
+  font-family: 'DM Sans', sans-serif;
+}
+
+[hidden] { display: none !important; }
+
+.brand {
+  color: #d2ad67;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  letter-spacing: 5px;
+}
+
+.tagline {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #aaa;
+}
+
+.gold {
+  color: #d2ad67;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+button {
+  background: #c5a15c;
+  color: #10100e;
+  border: 0;
+  padding: 14px 22px;
+  margin-top: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:hover { background: #e6c783; }
+
+input {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  background: #10100e;
+  border: 1px solid #51432e;
+  color: white;
+  font-family: inherit;
+}
+
+input:focus {
+  outline: 1px solid #d2ad67;
+}
+
+/* LOGIN AND RESET */
+
+#staff-login, #reset-password-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px;
+  background: #1b1a17;
+  border: 1px solid #51432e;
+  text-align: center;
+}
+
+.login-card h2 {
+  font-size: 30px;
+  margin-bottom: 5px;
+}
+
+.login-card > p:not(.tagline) {
+  color: #aaa;
+}
+
+.login-card form { margin-top: 25px; }
+
+#staff-login a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #c5a15c;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 22px;
+}
+
+header {
+  border-bottom: 1px solid #51432e;
+  padding-bottom: 22px;
+}
+
+header p, header span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #aaa;
+}
+
+header span { color: #d2ad67; }
+
+.welcome { padding: 45px 0 25px; }
+
+h1 {
+  font-size: 48px;
+  margin: 10px 0;
+}
+
+.welcome p:last-child { color: #aaa; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.stat {
+  background: #1b1a17;
+  border: 1px solid #51432e;
+  padding: 24px;
+}
+
+.stat span {
+  display: block;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.stat strong {
+  display: block;
+  color: #d2ad67;
+  font-size: 32px;
+  margin-top: 12px;
+}
+
+.orders { margin-top: 45px; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-heading h2 { font-size: 32px; }
+
+.live {
+  color: #d2ad67;
+  font-size: 11px;
+}
+
+.empty {
+  text-align: center;
+  padding: 55px 15px;
+  background: #1b1a17;
+  border: 1px solid #51432e;
+  color: #aaa;
+}
+
+.empty h3 {
+  color: white;
+  font-size: 25px;
+}
+
+.order-card {
+  background: #1b1a17;
+  border: 1px solid #51432e;
+  padding: 20px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+.order-card h3 {
+  color: #d2ad67;
+  font-size: 24px;
+}
+
+.order-card p { color: #ccc; }
+
+.order-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.status {
+  color: #d2ad67;
+  border: 1px solid #51432e;
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.order-total { color: #d2ad67 !important; }
+
+.order-time {
+  color: #888 !important;
+  font-size: 12px;
+}
+
+.account-settings {
+  margin-top: 45px;
+  padding: 25px;
+  background: #1b1a17;
+  border: 1px solid #51432e;
+}
+
+.account-settings p { color: #aaa; }
+
+#password-form {
+  max-width: 450px;
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  border-top: 1px solid #51432e;
+  padding: 25px;
+  margin-top: 55px;
+  color: #d2ad67;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+@media(max-width: 600px) {
+  .stats { grid-template-columns: 1fr; }
+  h1 { font-size: 38px; }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+  .order-heading { align-items: flex-start; flex-direction: column; }
+  .login-card { padding: 25px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- STAFF LOGIN -->
+<div id="staff-login">
+  <div class="login-card">
+    <div class="brand">TRISHUL</div>
+    <p class="tagline">THE DIGITAL INTRO</p>
+    <span class="gold">HOTEL SHAURYAWADA</span>
+
+    <h2>Staff Login</h2>
+    <p>Sign in to manage hotel orders.</p>
+
+    <form onsubmit="staffLogin(event)">
+      <input type="email" id="staff-email" placeholder="Staff email" required>
+      <input type="password" id="staff-password" placeholder="Password" required>
+      <button type="submit">LOGIN</button>
+      <p id="login-message"></p>
+      <a href="#" onclick="forgotStaffPassword(event)">Forgot Password?</a>
+    </form>
+  </div>
+</div>
+
+<!-- PASSWORD RESET -->
+<div id="reset-password-screen" hidden>
+  <div class="login-card">
+    <div class="brand">TRISHUL</div>
+    <p class="tagline">THE DIGITAL INTRO</p>
+    <span class="gold">HOTEL SHAURYAWADA</span>
+
+    <h2>Reset Password</h2>
+    <p>Enter your new staff password.</p>
+
+    <form onsubmit="saveNewPassword(event)">
+      <input type="password" id="reset-new-password" placeholder="New password" minlength="8" required>
+      <input type="password" id="reset-confirm-password" placeholder="Confirm new password" minlength="8" required>
+      <button type="submit">SAVE NEW PASSWORD</button>
+      <p id="reset-message"></p>
+    </form>
+  </div>
+</div>
+
+<!-- HOTEL DASHBOARD -->
+<div class="dashboard" id="hotel-dashboard" hidden>
+
+  <header>
+    <div class="brand">TRISHUL</div>
+    <p>THE DIGITAL INTRO</p>
+    <span>HOTEL MANAGEMENT</span>
+  </header>
+
+  <section class="welcome">
+    <p class="gold">HOTEL SHAURYAWADA</p>
+    <h1>Hotel Dashboard</h1>
+    <p>Manage incoming customer orders in one place.</p>
+    <button type="button" onclick="staffLogout()">Logout</button>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <span>Total Orders</span>
+      <strong id="total-orders">0</strong>
+    </div>
+    <div class="stat">
+      <span>Preparing</span>
+      <strong id="preparing-orders">0</strong>
+    </div>
+    <div class="stat">
+      <span>Ready</span>
+      <strong id="ready-orders">0</strong>
+    </div>
+  </section>
+
+  <section class="orders">
+    <div class="section-heading">
+      <h2>Incoming Orders</h2>
+      <span class="live">● CONNECTING</span>
+    </div>
+
+    <div id="order-list">
+      <div class="empty">
+        <h3>No orders yet</h3>
+        <p>New customer orders will appear here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="account-settings">
+    <h2>Staff Account</h2>
+    <p>Manage your login security.</p>
+
+    <button type="button" onclick="togglePasswordForm()">Change Password</button>
+
+    <form id="password-form" onsubmit="changeStaffPassword(event)" hidden>
+      <input type="password" id="current-password" placeholder="Current password" required>
+      <input type="password" id="new-password" placeholder="New password (minimum 8 characters)" minlength="8" required>
+      <input type="password" id="confirm-password" placeholder="Confirm new password" minlength="8" required>
+      <button type="submit">Update Password</button>
+      <p id="password-message"></p>
+    </form>
+  </section>
+
+  <footer>TRISHUL — THE DIGITAL INTRO</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+// SUPABASE CONNECTION
+const SUPABASE_URL = "https://rhjbhuiybfxfrkycanuo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_WQHEiO3tBOrLhjuAHmV8tA_1p5RzJ74";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let realtimeChannel = null;
+
+function showLoginMessage(message, isError = true) {
+  const element = document.getElementById("login-message");
+  if (!element) return;
+  element.innerText = message;
+  element.style.color = isError ? "#e57373" : "#c5a15c";
+}
+
+async function checkStaffRole(userId) {
+  const { data, error } = await supabaseClient
+    .from("hotel_staff")
+    .select("role")
+    .eq("user_id", userId)
+    .single();
+
+  if (error || !data) return false;
+  return data.role === "hotel";
+}
+
+// LOGIN
+async function staffLogin(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("staff-email").value.trim();
+  const password = document.getElementById("staff-password").value;
+
+  showLoginMessage("Signing in...", false);
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showLoginMessage(error.message);
+    return;
+  }
+
+  const allowed = await checkStaffRole(data.user.id);
+
+  if (!allowed) {
+    await supabaseClient.auth.signOut();
+    showLoginMessage("This account is not authorised for the hotel dashboard.");
+    return;
+  }
+
+  showLoginMessage("", false);
+  openDashboard();
+}
+
+// OPEN DASHBOARD
+function openDashboard() {
+  document.getElementById("staff-login").hidden = true;
+  document.getElementById("reset-password-screen").hidden = true;
+  document.getElementById("hotel-dashboard").hidden = false;
+
+  loadOrders();
+  startRealtime();
+}
+
+// LOGOUT
+async function staffLogout() {
+  if (realtimeChannel) {
+    await supabaseClient.removeChannel(realtimeChannel);
+    realtimeChannel = null;
+  }
+
+  await supabaseClient.auth.signOut();
+
+  document.getElementById("hotel-dashboard").hidden = true;
+  document.getElementById("staff-login").hidden = false;
+  document.getElementById("reset-password-screen").hidden = true;
+  document.getElementById("staff-password").value = "";
+}
+
+// LOAD ORDERS
+async function loadOrders() {
+  const orderList = document.getElementById("order-list");
+
+  orderList.innerHTML = `
+    <div class="empty"><h3>Loading orders...</h3></div>
+  `;
+
+  const { data, error } = await supabaseClient
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Order loading error:", error);
+    orderList.innerHTML = `
+      <div class="empty">
+        <h3>Could not load orders</h3>
+        <p>${escapeHTML(error.message)}</p>
+      </div>
+    `;
+    return;
+  }
+
+  renderOrders(data || []);
+}
+
+// DISPLAY ORDERS
+function renderOrders(orders) {
+  const orderList = document.getElementById("order-list");
+
+  document.getElementById("total-orders").innerText = orders.length;
+  document.getElementById("preparing-orders").innerText =
+    orders.filter(order => order.status === "Preparing").length;
+  document.getElementById("ready-orders").innerText =
+    orders.filter(order => order.status === "Ready").length;
+
+  if (orders.length === 0) {
+    orderList.innerHTML = `
+      <div class="empty">
+        <h3>No orders yet</h3>
+        <p>New customer orders will appear here.</p>
+      </div>
+    `;
+    return;
+  }
+
+  orderList.innerHTML = orders.map(order => {
+    const items = Array.isArray(order.items) ? order.items : [];
+
+    const itemHTML = items.map(item => `
+      <p>
+        ${escapeHTML(item.name || "Item")} × ${Number(item.quantity) || 0}
+        — ₹${(Number(item.price) || 0) * (Number(item.quantity) || 0)}
+      </p>
+    `).join("");
+
+    const date = order.created_at
+      ? new Date(order.created_at).toLocaleString("en-IN")
+      : "Time unavailable";
+
+    return `
+      <article class="order-card">
+        <div class="order-heading">
+          <h3>Order #${escapeHTML(order.order_number ?? order.id)}</h3>
+          <span class="status">${escapeHTML(order.status || "New")}</span>
+        </div>
+
+        <p><strong>Customer:</strong> ${escapeHTML(order.customer_name || "Guest")}</p>
+        <p><strong>Mobile:</strong> ${escapeHTML(order.customer_phone || "Not provided")}</p>
+        <p><strong>Order type:</strong> ${escapeHTML(order.order_type || "Not specified")}</p>
+
+        ${order.table_number
+          ? `<p><strong>Table:</strong> ${escapeHTML(order.table_number)}</p>`
+          : ""}
+
+        <div class="order-items">
+          <strong>Items</strong>
+          ${itemHTML}
+        </div>
+
+        <p class="order-total">
+          <strong>Total: ₹${Number(order.total || 0).toFixed(2)}</strong>
+        </p>
+
+        <p class="order-time">${escapeHTML(date)}</p>
+      </article>
+    `;
+  }).join("");
+}
+
+// REALTIME
+function startRealtime() {
+  if (realtimeChannel) {
+    supabaseClient.removeChannel(realtimeChannel);
+    realtimeChannel = null;
+  }
+
+  realtimeChannel = supabaseClient
+    .channel("hotel-orders-live")
+    .on("postgres_changes", {
+      event: "*",
+      schema: "public",
+      table: "orders"
+    }, () => {
+      loadOrders();
+    })
+    .subscribe(status => {
+      const live = document.querySelector(".live");
+      if (!live) return;
+
+      if (status === "SUBSCRIBED") {
+        live.innerText = "● LIVE";
+        live.style.color = "#6bc58b";
+      } else if (status === "CHANNEL_ERROR") {
+        live.innerText = "● CONNECTION ERROR";
+        live.style.color = "#e57373";
+      } else {
+        live.innerText = "● CONNECTING";
+      }
+    });
+}
+
+// CHANGE PASSWORD FORM
+function togglePasswordForm() {
+  const form = document.getElementById("password-form");
+  form.hidden = !form.hidden;
+}
+
+// CHANGE PASSWORD
+async function changeStaffPassword(event) {
+  event.preventDefault();
+
+  const currentPassword = document.getElementById("current-password").value;
+  const newPassword = document.getElementById("new-password").value;
+  const confirmPassword = document.getElementById("confirm-password").value;
+  const message = document.getElementById("password-message");
+
+  if (newPassword.length < 8) {
+    message.innerText = "Password must be at least 8 characters.";
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    message.innerText = "New passwords do not match.";
+    return;
+  }
+
+  const { data: userData, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    message.innerText = "Please log in again.";
+    return;
+  }
+
+  const { error: verifyError } =
+    await supabaseClient.auth.signInWithPassword({
+      email: userData.user.email,
+      password: currentPassword
+    });
+
+  if (verifyError) {
+    message.innerText = "Current password is incorrect.";
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.updateUser({
+    password: newPassword
+  });
+
+  if (error) {
+    message.innerText = error.message;
+    return;
+  }
+
+  message.innerText = "Password updated successfully.";
+  document.getElementById("current-password").value = "";
+  document.getElementById("new-password").value = "";
+  document.getElementById("confirm-password").value = "";
+}
+
+// FORGOT PASSWORD
+async function forgotStaffPassword(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("staff-email").value.trim();
+
+  if (!email) {
+    showLoginMessage("Enter your staff email first.");
+    return;
+  }
+
+  showLoginMessage("Sending password reset email...", false);
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://aryanchougule4941-wq.github.io/trishul-hotel-system/hotel.html"
+  });
+
+  if (error) {
+    showLoginMessage(error.message);
+    return;
+  }
+
+  showLoginMessage(
+    "If the account exists, a password reset email has been sent.",
+    false
+  );
+}
+
+// SAVE NEW PASSWORD
+async function saveNewPassword(event) {
+  event.preventDefault();
+
+  const newPassword = document.getElementById("reset-new-password").value;
+  const confirmPassword = document.getElementById("reset-confirm-password").value;
+  const message = document.getElementById("reset-message");
+
+  if (newPassword.length < 8) {
+    message.innerText = "Password must be at least 8 characters.";
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    message.innerText = "Passwords do not match.";
+    return;
+  }
+
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+
+  if (!sessionData.session) {
+    message.innerText = "Your reset link may have expired. Request a new one.";
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.updateUser({
+    password: newPassword
+  });
+
+  if (error) {
+    message.innerText = error.message;
+    return;
+  }
+
+  await supabaseClient.auth.signOut();
+
+  document.getElementById("reset-password-screen").hidden = true;
+  document.getElementById("hotel-dashboard").hidden = true;
+  document.getElementById("staff-login").hidden = false;
+
+  showLoginMessage("Password changed. Please log in.", false);
+}
+
+// HTML ESCAPING
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+// AUTH STATE
+supabaseClient.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    document.getElementById("staff-login").hidden = true;
+    document.getElementById("hotel-dashboard").hidden = true;
+    document.getElementById("reset-password-screen").hidden = false;
+  }
+
+  if (event === "SIGNED_OUT") {
+    document.getElementById("hotel-dashboard").hidden = true;
+    document.getElementById("reset-password-screen").hidden = true;
+    document.getElementById("staff-login").hidden = false;
+  }
+});
+
+// CHECK EXISTING LOGIN
+async function checkExistingLogin() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error || !data.session) {
+    document.getElementById("staff-login").hidden = false;
+    document.getElementById("hotel-dashboard").hidden = true;
+    document.getElementById("reset-password-screen").hidden = true;
+    return;
+  }
+
+  const allowed = await checkStaffRole(data.session.user.id);
+
+  if (allowed) {
+    openDashboard();
+  } else {
+    await supabaseClient.auth.signOut();
+    showLoginMessage("This account is not authorised for the hotel dashboard.");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  checkExistingLogin();
+});
+</script>
+
+</body>
+</html>
