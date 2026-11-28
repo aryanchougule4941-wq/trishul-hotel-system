@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRISHUL | Kitchen Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #10100e;
+  color: #f5f0e6;
+  font-family: 'DM Sans', sans-serif;
+}
+
+[hidden] { display: none !important; }
+
+.kitchen {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 22px;
+}
+
+.brand {
+  color: #d2ad67;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  letter-spacing: 5px;
+}
+
+.tagline {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #aaa;
+}
+
+header {
+  border-bottom: 1px solid #51432e;
+  padding-bottom: 22px;
+}
+
+header p, header span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #aaa;
+}
+
+header span { color: #d2ad67; }
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+h1 {
+  font-size: 48px;
+  margin: 10px 0;
+}
+
+.welcome { padding: 40px 0 25px; }
+
+.welcome p:last-child { color: #aaa; }
+
+.gold {
+  color: #d2ad67;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.stat {
+  background: #1b1a17;
+  border: 1px solid #51432e;
+  padding: 24px;
+}
+
+.stat span {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.stat strong {
+  display: block;
+  color: #d2ad67;
+  font-size: 32px;
+  margin-top: 12px;
+}
+
+.orders { margin-top: 40px; }
+
+.orders h2 { font-size: 32px; }
+
+.empty {
+  text-align: center;
+  padding: 50px 15px;
+  background: #1b1a17;
+  border: 1px solid #51432e;
+  color: #aaa;
+}
+
+.empty h3 { color: white; }
+
+.order-card {
+  background: #1b1a17;
+  border: 1px solid #51432e;
+  padding: 22px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+.order-card h2 {
+  color: #d2ad67;
+  font-size: 25px;
+}
+
+.order-card p { color: #ddd; }
+
+button {
+  background: #c5a15c;
+  color: #10100e;
+  border: none;
+  padding: 14px 20px;
+  margin: 8px 8px 0 0;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:hover { background: #e6c783; }
+
+.ready-message {
+  color: #6bc58b !important;
+  font-weight: bold;
+}
+
+#kitchen-login {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px;
+  background: #1b1a17;
+  border: 1px solid #51432e;
+  text-align: center;
+}
+
+.login-card h2 {
+  font-size: 30px;
+}
+
+.login-card input {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  background: #10100e;
+  border: 1px solid #51432e;
+  color: white;
+  font-family: inherit;
+}
+
+.login-card input:focus {
+  outline: 1px solid #d2ad67;
+}
+
+footer {
+  text-align: center;
+  border-top: 1px solid #51432e;
+  padding: 25px;
+  margin-top: 50px;
+  color: #d2ad67;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+@media(max-width: 600px) {
+  .stats { grid-template-columns: 1fr; }
+  h1 { font-size: 38px; }
+  .login-card { padding: 25px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- KITCHEN LOGIN -->
+<div id="kitchen-login">
+  <div class="login-card">
+    <div class="brand">TRISHUL</div>
+    <p class="tagline">THE DIGITAL INTRO</p>
+    <h2>Kitchen Staff Login</h2>
+    <p>HOTEL SHAURYAWADA</p>
+
+    <form onsubmit="staffLogin(event)">
+      <input type="email" id="staff-email" placeholder="Kitchen email" required>
+      <input type="password" id="staff-password" placeholder="Password" required>
+      <button type="submit">LOGIN</button>
+      <p id="login-message"></p>
+    </form>
+  </div>
+</div>
+
+<!-- KITCHEN DASHBOARD -->
+<div id="kitchen-dashboard" class="kitchen" hidden>
+
+  <header>
+    <div class="brand">TRISHUL</div>
+    <p>THE DIGITAL INTRO</p>
+    <span class="gold">KITCHEN DISPLAY</span>
+    <p>HOTEL SHAURYAWADA</p>
+  </header>
+
+  <section class="welcome">
+    <h1>Kitchen Orders</h1>
+    <p>Manage food preparation and order status.</p>
+    <button type="button" onclick="staffLogout()">Logout</button>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <span>New Orders</span>
+      <strong id="new-count">0</strong>
+    </div>
+
+    <div class="stat">
+      <span>Preparing</span>
+      <strong id="preparing-count">0</strong>
+    </div>
+
+    <div class="stat">
+      <span>Ready</span>
+      <strong id="ready-count">0</strong>
+    </div>
+  </section>
+
+  <section class="orders">
+    <h2>Incoming Kitchen Orders</h2>
+    <div id="kitchen-order-list">
+      <div class="empty">
+        <h3>Waiting for orders...</h3>
+      </div>
+    </div>
+  </section>
+
+  <footer>TRISHUL — THE DIGITAL INTRO</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+// SUPABASE CONNECTION
+const SUPABASE_URL =
+  "https://rhjbhuiybfxfrkycanuo.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_WQHEiO3tBOrLhjuAHmV8tA_1p5RzJ74";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let realtimeChannel = null;
+
+
+// HTML ESCAPING
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+
+// LOGIN MESSAGE
+function showLoginMessage(message) {
+  const element = document.getElementById("login-message");
+  if (element) element.innerText = message;
+}
+
+
+// CHECK KITCHEN ROLE
+async function checkKitchenRole(userId) {
+  const { data, error } = await supabaseClient
+    .from("hotel_staff")
+    .select("role")
+    .eq("user_id", userId)
+    .single();
+
+  if (error || !data) return false;
+
+  return data.role === "kitchen";
+}
+
+
+// STAFF LOGIN
+async function staffLogin(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("staff-email").value.trim();
+  const password = document.getElementById("staff-password").value;
+
+  showLoginMessage("Signing in...");
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    showLoginMessage(error.message);
+    return;
+  }
+
+  const allowed = await checkKitchenRole(data.user.id);
+
+  if (!allowed) {
+    await supabaseClient.auth.signOut();
+    showLoginMessage("This account is not authorised for the kitchen.");
+    return;
+  }
+
+  showLoginMessage("");
+  openKitchenDashboard();
+}
+
+
+// OPEN DASHBOARD
+function openKitchenDashboard() {
+  document.getElementById("kitchen-login").hidden = true;
+  document.getElementById("kitchen-dashboard").hidden = false;
+
+  loadKitchenOrders();
+  startKitchenRealtime();
+}
+
+
+// LOGOUT
+async function staffLogout() {
+  if (realtimeChannel) {
+    await supabaseClient.removeChannel(realtimeChannel);
+    realtimeChannel = null;
+  }
+
+  await supabaseClient.auth.signOut();
+
+  document.getElementById("kitchen-dashboard").hidden = true;
+  document.getElementById("kitchen-login").hidden = false;
+  document.getElementById("staff-password").value = "";
+}
+
+
+// LOAD ORDERS
+async function loadKitchenOrders() {
+  const list = document.getElementById("kitchen-order-list");
+
+  list.innerHTML = `
+    <div class="empty"><h3>Loading kitchen orders...</h3></div>
+  `;
+
+  const { data, error } = await supabaseClient
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    console.error("Kitchen order error:", error);
+
+    list.innerHTML = `
+      <div class="empty">
+        <h3>Could not load orders</h3>
+        <p>${escapeHTML(error.message)}</p>
+      </div>
+    `;
+    return;
+  }
+
+  renderKitchenOrders(data || []);
+}
+
+
+// DISPLAY ORDERS
+function renderKitchenOrders(orders) {
+  const list = document.getElementById("kitchen-order-list");
+
+  const newOrders =
+    orders.filter(order => order.status === "New").length;
+
+  const preparing =
+    orders.filter(order => order.status === "Preparing").length;
+
+  const ready =
+    orders.filter(order => order.status === "Ready").length;
+
+  document.getElementById("new-count").innerText = newOrders;
+  document.getElementById("preparing-count").innerText = preparing;
+  document.getElementById("ready-count").innerText = ready;
+
+  if (orders.length === 0) {
+    list.innerHTML = `
+      <div class="empty">
+        <h3>No orders yet</h3>
+        <p>New customer orders will appear here.</p>
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML = orders.map(order => {
+    const items = Array.isArray(order.items) ? order.items : [];
+
+    const itemHTML = items.map(item => `
+      <p>
+        ${escapeHTML(item.name)}
+        × ${Number(item.quantity) || 0}
+      </p>
+    `).join("");
+
+    const orderId = escapeHTML(order.id);
+    const status = order.status || "New";
+
+    let actionButton = "";
+
+    if (status === "New") {
+      actionButton = `
+        <button type="button"
+          onclick="updateOrderStatus('${orderId}', 'Preparing')">
+          ACCEPT &amp; PREPARE
+        </button>
+      `;
+    } else if (status === "Preparing") {
+      actionButton = `
+        <button type="button"
+          onclick="updateOrderStatus('${orderId}', 'Ready')">
+          MARK AS READY
+        </button>
+      `;
+    } else if (status === "Ready") {
+      actionButton = `
+        <p class="ready-message">✓ Order Ready</p>
+      `;
+    }
+
+    return `
+      <article class="order-card">
+        <h2>Order #${escapeHTML(order.order_number ?? order.id)}</h2>
+
+        <p><strong>Customer:</strong>
+          ${escapeHTML(order.customer_name || "Guest")}
+        </p>
+
+        <p><strong>Order type:</strong>
+          ${escapeHTML(order.order_type || "Not specified")}
+        </p>
+
+        ${order.table_number
+          ? `<p><strong>Table:</strong> ${escapeHTML(order.table_number)}</p>`
+          : ""}
+
+        <div class="kitchen-items">
+          <strong>Food Items</strong>
+          ${itemHTML}
+        </div>
+
+        <p><strong>Status:</strong> ${escapeHTML(status)}</p>
+
+        ${actionButton}
+      </article>
+    `;
+  }).join("");
+}
+
+
+// UPDATE ORDER STATUS
+async function updateOrderStatus(orderId, newStatus) {
+  if (!["Preparing", "Ready"].includes(newStatus)) return;
+
+  const { error } = await supabaseClient
+    .from("orders")
+    .update({ status: newStatus })
+    .eq("id", orderId);
+
+  if (error) {
+    console.error("Status update error:", error);
+    alert("Could not update order: " + error.message);
+    return;
+  }
+
+  await loadKitchenOrders();
+}
+
+
+// REALTIME UPDATES
+function startKitchenRealtime() {
+  if (realtimeChannel) {
+    supabaseClient.removeChannel(realtimeChannel);
+    realtimeChannel = null;
+  }
+
+  realtimeChannel = supabaseClient
+    .channel("kitchen-orders-live")
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "orders"
+      },
+      () => loadKitchenOrders()
+    )
+    .subscribe(status => {
+      console.log("Kitchen realtime status:", status);
+    });
+}
+
+
+// CHECK EXISTING LOGIN
+async function checkExistingKitchenLogin() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error || !data.session) return;
+
+  const allowed = await checkKitchenRole(data.session.user.id);
+
+  if (allowed) {
+    openKitchenDashboard();
+  } else {
+    await supabaseClient.auth.signOut();
+    showLoginMessage("This account is not authorised for the kitchen.");
+  }
+}
+
+
+// START
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", checkExistingKitchenLogin);
+} else {
+  checkExistingKitchenLogin();
+}
+</script>
+
+</body>
+</html>
