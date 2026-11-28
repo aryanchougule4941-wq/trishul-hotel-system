@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Shauryawada | TRISHUL</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#10100e;color:#fff;font-family:'DM Sans',sans-serif}
+.navbar{min-height:90px;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;background:#10100e}
+.logo span{color:#c8a45d;font-size:10px;letter-spacing:5px}
+.logo h2{font-family:'Cormorant Garamond',serif;letter-spacing:2px;font-size:23px}
+nav{display:flex;gap:28px}
+nav a{text-decoration:none;color:#ddd;font-size:13px}
+nav a:hover{color:#d6b36c}
+.nav-btn,.gold-btn{background:#c5a15c;color:#111;padding:13px 22px;text-decoration:none;font-size:11px;letter-spacing:1px;font-weight:700;border:0;cursor:pointer;display:inline-block}
+.hero{min-height:620px;display:flex;align-items:center;padding:70px 10%;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.35)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800');background-position:center;background-size:cover}
+.hero-content{max-width:650px}
+.tagline{color:#d2ad67;letter-spacing:4px;font-size:11px;margin-bottom:22px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(55px,8vw,90px);line-height:1;margin-bottom:25px}
+.hero h1 span,.welcome h2 span{color:#d2ad67}
+.hero-text{color:#ddd;line-height:1.9;max-width:430px;margin-bottom:32px}
+.hero-buttons{display:flex;gap:15px;flex-wrap:wrap}
+.outline-btn{border:1px solid #c5a15c;padding:13px 22px;color:white;text-decoration:none;font-size:11px}
+.welcome,.menu-section{text-align:center;padding:100px 20px}
+.welcome h2,.menu-section h2{font-family:'Cormorant Garamond',serif;font-size:48px;margin-bottom:20px}
+.welcome p:last-child,.menu-section p{color:#aaa;line-height:1.8}
+footer{background:#080807;padding:55px 20px;text-align:center;line-height:2.2}
+footer h2{font-family:'Cormorant Garamond',serif;letter-spacing:3px}
+footer p{color:#999;font-size:13px}
+.footer-brand{border-top:1px solid #333;margin-top:30px;padding-top:20px;color:#c5a15c;font-size:11px;letter-spacing:2px}
+.food-grid{max-width:1100px;margin:45px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.food-card{background:#1b1a17;border:1px solid #393329;text-align:left;overflow:hidden;transition:.3s}
+.food-card:hover{transform:translateY(-6px);border-color:#c5a15c}
+.food-card img{width:100%;height:210px;object-fit:cover}
+.food-info{padding:20px}
+.food-info span{color:#c5a15c;font-size:10px;letter-spacing:2px}
+.food-info h3{font-family:'Cormorant Garamond',serif;font-size:24px;margin:12px 0}
+.food-info p{font-size:12px;color:#aaa}
+.food-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.food-bottom b{color:#d2ad67;font-size:18px}
+.food-bottom button{background:#c5a15c;border:none;padding:10px 16px;cursor:pointer;font-weight:bold}
+.cart-section{padding:80px 7%;text-align:center;background:#171612}
+.cart-section h2{font-family:'Cormorant Garamond',serif;font-size:38px}
+#cart-items{max-width:650px;margin:35px auto;text-align:left}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 0;border-bottom:1px solid #393329}
+.cart-item h3{font-size:15px}
+.cart-item p{color:#c5a15c;font-size:13px}
+.quantity-controls{display:flex;align-items:center;gap:12px}
+.quantity-controls button{background:#c5a15c;border:none;width:28px;height:28px;cursor:pointer;font-weight:bold}
+.bill-total{max-width:650px;margin:auto;padding:25px 0;border-top:1px solid #c5a15c;display:flex;justify-content:space-between;align-items:center}
+.bill-total h2{color:#d2ad67}
+.checkout-btn{background:#c5a15c;color:#111;border:none;padding:16px 35px;font-weight:bold;cursor:pointer;letter-spacing:1px}
+.empty-cart{color:#999;text-align:center;padding:20px}
+#cart-notification{position:fixed;top:20px;right:20px;background:#c5a15c;color:#111;padding:15px 25px;border-radius:5px;font-weight:bold;z-index:9999;opacity:0;transform:translateY(-15px);transition:.3s;pointer-events:none}
+#cart-notification.show{opacity:1;transform:translateY(0)}
+.checkout-section,.confirmation-section{padding:80px 20px;text-align:center;background:#10100e}
+.checkout-section h2,.confirmation-section h2{font-family:'Cormorant Garamond',serif;font-size:42px;margin-bottom:15px}
+.checkout-section>p:not(.tagline),.confirmation-section>p{color:#aaa;margin-bottom:25px}
+#checkout-form{max-width:520px;margin:35px auto 0;text-align:left}
+#checkout-form label{display:block;color:#d2ad67;margin:18px 0 8px;font-size:13px}
+#checkout-form input,#checkout-form select{width:100%;padding:15px;background:#1b1a17;border:1px solid #51432e;color:white;font:inherit;outline:none}
+#checkout-form input:focus,#checkout-form select:focus{border-color:#c5a15c}
+#checkout-form select option{background:#1b1a17}
+.checkout-total{display:flex;justify-content:space-between;padding:25px 0;margin-top:25px;border-top:1px solid #51432e;font-size:18px}
+.checkout-total strong{color:#d2ad67}
+.confirmation-section{border-top:1px solid #51432e}
+#confirmation-number{color:#d2ad67;font-size:25px;margin:25px 0}
+#confirmation-details{max-width:500px;margin:20px auto;color:#ddd;line-height:2}
+.demo-note{color:#d2ad67!important;font-size:12px;margin:25px auto}
+@media(max-width:750px){
+.navbar{flex-wrap:wrap;gap:18px}
+nav{order:3;width:100%;justify-content:center;gap:16px;flex-wrap:wrap}
+.nav-btn{padding:10px 12px}
+.hero{min-height:550px;padding:60px 7%}
+.welcome h2,.menu-section h2{font-size:38px}
+.food-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.food-card img{height:140px}
+.food-info{padding:12px}
+.food-info h3{font-size:19px}
+}
+@media(max-width:450px){.food-grid{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<div class="website">
+<div id="cart-notification"></div>
+
+<header class="navbar">
+<div class="logo"><span>HOTEL</span><h2>SHAURYAWADA</h2></div>
+<nav>
+<a href="#home">Home</a><a href="#about">About</a><a href="#menu">Our Menu</a><a href="#contact">Contact</a>
+</nav>
+<a href="#menu" class="nav-btn">ORDER NOW</a>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<p class="tagline">WELCOME TO HOTEL SHAURYAWADA</p>
+<h1>Where Taste Meets<br><span>Tradition.</span></h1>
+<p class="hero-text">Experience delicious food, warm hospitality and unforgettable moments.</p>
+<div class="hero-buttons">
+<a href="#menu" class="gold-btn">EXPLORE MENU</a>
+<a href="#about" class="outline-btn">DISCOVER US</a>
+</div>
+</div>
+</section>
+
+<section class="welcome" id="about">
+<p class="tagline">A PLACE TO ENJOY</p>
+<h2>Welcome to <span>Shauryawada</span></h2>
+<p>Discover a memorable dining experience with delicious food and exceptional hospitality.</p>
+</section>
+
+<section class="menu-section" id="menu">
+<p class="tagline">TASTE THE EXPERIENCE</p>
+<h2>Explore Our Menu</h2>
+<p>Fresh flavours. Memorable moments.</p>
+<div class="food-grid">
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600" alt="Paneer Butter Masala">
+<div class="food-info"><span>VEG</span><h3>Paneer Butter Masala</h3><p>Rich and creamy Indian curry.</p>
+<div class="food-bottom"><b>₹240</b><button onclick="addToCart('Paneer Butter Masala',240)">ADD +</button></div></div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=600" alt="Veg Biryani">
+<div class="food-info"><span>VEG</span><h3>Veg Biryani</h3><p>Fragrant rice with Indian spices.</p>
+<div class="food-bottom"><b>₹200</b><button onclick="addToCart('Veg Biryani',200)">ADD +</button></div></div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600" alt="Chicken Tikka">
+<div class="food-info"><span>NON-VEG</span><h3>Chicken Tikka</h3><p>Delicious grilled chicken pieces.</p>
+<div class="food-bottom"><b>₹280</b><button onclick="addToCart('Chicken Tikka',280)">ADD +</button></div></div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600" alt="Chicken Biryani">
+<div class="food-info"><span>NON-VEG</span><h3>Chicken Biryani</h3><p>Classic aromatic chicken biryani.</p>
+<div class="food-bottom"><b>₹260</b><button onclick="addToCart('Chicken Biryani',260)">ADD +</button></div></div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1628294895950-9805252327bc?w=600" alt="Masala Dosa">
+<div class="food-info"><span>VEG</span><h3>Masala Dosa</h3><p>Crispy dosa with potato filling.</p>
+<div class="food-bottom"><b>₹120</b><button onclick="addToCart('Masala Dosa',120)">ADD +</button></div></div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600" alt="Dal Tadka">
+<div class="food-info"><span>VEG</span><h3>Dal Tadka</h3><p>Traditional Indian yellow lentils.</p>
+<div class="food-bottom"><b>₹160</b><button onclick="addToCart('Dal Tadka',160)">ADD +</button></div></div>
+</div>
+
+</div>
+</section>
+
+<section class="cart-section" id="cart">
+<p class="tagline">YOUR SELECTION</p>
+<h2>Your Shopping Cart</h2>
+<div id="cart-items"><p class="empty-cart">Your cart is empty. Add something delicious!</p></div>
+<div class="bill-total"><span>Total Amount</span><h2 id="cart-total">₹0</h2></div>
+<a href="#checkout" class="gold-btn">PROCEED TO CHECKOUT</a>
+</section>
+
+<section class="checkout-section" id="checkout">
+<p class="tagline">ALMOST THERE</p>
+<h2>Complete Your Order</h2>
+<p>Enter your details to confirm your selection.</p>
+<form id="checkout-form" onsubmit="submitOrder(event)">
+<label for="customer-name">Your Name</label>
+<input type="text" id="customer-name" placeholder="Enter your full name" required>
+
+<label for="customer-phone">Mobile Number</label>
+<input type="tel" id="customer-phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+
+<label>Order Type</label>
+<select id="order-type" onchange="toggleTableField()" required>
+<option value="Dine-in">Dine-in</option>
+<option value="Takeaway">Takeaway</option>
+</select>
+
+<div id="table-field">
+<label for="table-number">Table Number</label>
+<input type="text" id="table-number" placeholder="Enter table number">
+</div>
+
+<div class="checkout-total"><span>Your Total</span><strong id="checkout-total">₹0</strong></div>
+<button type="submit" class="checkout-btn">CONFIRM ORDER</button>
+</form>
+</section>
+
+<section class="confirmation-section" id="confirmation" hidden>
+<p class="tagline">THANK YOU</p>
+<h2>Order Received!</h2>
+<p>Your demo order has been prepared for confirmation.</p>
+<h3 id="confirmation-number"></h3>
+<div id="confirmation-details"></div>
+<p class="demo-note">This is a demonstration only. The hotel has not received this order.</p>
+<button class="gold-btn" onclick="location.reload()">BACK TO MENU</button>
+</section>
+
+<footer id="contact">
+<h2>HOTEL SHAURYAWADA</h2>
+<p>Good Food. Great Memories.</p>
+<p>Contact and location details coming soon.</p>
+<div class="footer-brand">TRISHUL – THE DIGITAL INTRO</div>
+</footer>
+</div>
+
+<script>
+/* TRISHUL - HOTEL SHAURYAWADA CUSTOMER WEBSITE */
+
+let cart = [];
+let isSubmitting = false;
+
+function addToCart(name, price) {
+  let existingItem = cart.find(item => item.name === name);
+  if (existingItem) existingItem.quantity++;
+  else cart.push({name, price, quantity:1});
+  updateCart();
+  showMessage(name + " added to cart!");
+}
+
+function showMessage(message) {
+  let notification = document.getElementById("cart-notification");
+  if (!notification) return;
+  notification.innerText = "✓ " + message;
+  notification.classList.add("show");
+  setTimeout(() => notification.classList.remove("show"), 2500);
+}
+
+function changeQuantity(name, change) {
+  let item = cart.find(item => item.name === name);
+  if (!item) return;
+  item.quantity += change;
+  if (item.quantity <= 0) cart = cart.filter(item => item.name !== name);
+  updateCart();
+}
+
+function updateCart() {
+  let cartItems = document.getElementById("cart-items");
+  if (!cartItems) return;
+  let total = 0;
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = '<p class="empty-cart">Your cart is empty. Add something delicious!</p>';
+  } else {
+    cartItems.innerHTML = cart.map(item => {
+      let itemTotal = item.price * item.quantity;
+      total += itemTotal;
+      return `
+        <div class="cart-item">
+          <div>
+            <h3>${escapeHTML(item.name)}</h3>
+            <p>₹${item.price} × ${item.quantity} = ₹${itemTotal}</p>
+          </div>
+          <div class="quantity-controls">
+            <button type="button" onclick="changeQuantity('${item.name}',-1)">−</button>
+            <span>${item.quantity}</span>
+            <button type="button" onclick="changeQuantity('${item.name}',1)">+</button>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  let cartTotal = document.getElementById("cart-total");
+  let checkoutTotal = document.getElementById("checkout-total");
+  if (cartTotal) cartTotal.innerText = "₹" + total;
+  if (checkoutTotal) checkoutTotal.innerText = "₹" + total;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function toggleTableField() {
+  let type = document.getElementById("order-type");
+  let tableField = document.getElementById("table-field");
+  let tableInput = document.getElementById("table-number");
+  if (!type || !tableField || !tableInput) return;
+  tableField.style.display = type.value === "Dine-in" ? "block" : "none";
+  tableInput.required = type.value === "Dine-in";
+}
+
+const SUPABASE_URL = "https://rhjbhuiybfxfrkycanuo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_WQHEiO3tBOrLhjuAHmV8tA_1p5RzJ74";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function submitOrder(event) {
+  event.preventDefault();
+  if (isSubmitting) return;
+
+  if (cart.length === 0) {
+    alert("Please add food items before confirming your order.");
+    return;
+  }
+
+  let name = document.getElementById("customer-name").value.trim();
+  let phone = document.getElementById("customer-phone").value.trim();
+  let type = document.getElementById("order-type").value;
+  let table = document.getElementById("table-number").value.trim();
+
+  if (!name || !/^[0-9]{10}$/.test(phone)) {
+    alert("Please enter your name and a valid 10-digit mobile number.");
+    return;
+  }
+
+  if (type === "Dine-in" && !table) {
+    alert("Please enter your table number.");
+    return;
+  }
+
+  let total = cart.reduce((sum,item) => sum + item.price * item.quantity,0);
+  let orderItems = cart.map(item => ({
+    name:item.name,price:item.price,quantity:item.quantity
+  }));
+
+  isSubmitting = true;
+  let submitButton = event.submitter;
+  if (submitButton) submitButton.disabled = true;
+
+  try {
+    const {error} = await supabaseClient.from("orders").insert({
+      customer_name:name,
+      customer_phone:phone,
+      order_type:type,
+      table_number:type === "Dine-in" ? table : null,
+      items:orderItems,
+      total:total,
+      status:"New"
+    });
+
+    if (error) throw error;
+
+    document.getElementById("confirmation-number").innerText =
+      "Order Submitted Successfully!";
+
+    document.getElementById("confirmation-details").innerHTML = `
+      <p><strong>Name:</strong> ${escapeHTML(name)}</p>
+      <p><strong>Mobile:</strong> ${escapeHTML(phone)}</p>
+      <p><strong>Order Type:</strong> ${escapeHTML(type)}</p>
+      ${type === "Dine-in" ? `<p><strong>Table:</strong> ${escapeHTML(table)}</p>` : ""}
+      <hr>
+      ${orderItems.map(item => `
+        <p>${escapeHTML(item.name)} × ${item.quantity} — ₹${item.price * item.quantity}</p>
+      `).join("")}
+      <p><strong>Total: ₹${total}</strong></p>
+      <p>Your order has been saved successfully.</p>`;
+
+    document.getElementById("confirmation").hidden = false;
+    document.getElementById("confirmation").scrollIntoView({behavior:"smooth"});
+    cart = [];
+    updateCart();
+
+  } catch(error) {
+    console.error("Order submission failed:",error);
+    alert("Order could not be submitted. Please try again.");
+  } finally {
+    isSubmitting = false;
+    if (submitButton) submitButton.disabled = false;
+  }
+}
+
+toggleTableField();
+updateCart();
+
+console.log("TRISHUL Supabase client loaded:",!!window.supabase);
+</script>
+</body>
+</html>
